@@ -1,5 +1,6 @@
 package com.example.ai_playground.springai.config;
 
+import com.example.ai_playground.springai.tools.SpringAiTools;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
@@ -19,10 +20,13 @@ public class SpringAiConfig {
     }
 
     @Bean
-    public ChatClient chatClient(ChatClient.Builder builder, ChatMemory chatMemory) {
+    public ChatClient chatClient(ChatClient.Builder builder,
+                                 ChatMemory chatMemory,
+                                 SpringAiTools springAiTools) {
         return builder
                 .defaultSystem("You are an expert Spring Boot and Java Cloud Developer assistant.")
                 .defaultAdvisors(new MessageChatMemoryAdvisor(chatMemory, "abc", 10))
+                .defaultTools(springAiTools)
                 .build();
     }
 
