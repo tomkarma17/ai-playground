@@ -18,7 +18,7 @@ public class SpringAiLLMController {
     }
 
     // 1. Standard Synchronous Call
-    @GetMapping("/ai/generate")
+    @GetMapping("/generate")
     public String generate(@RequestParam(defaultValue = "Tell me a joke about Java") String prompt) {
         return chatClient.prompt()
                 .user(prompt)
@@ -27,7 +27,7 @@ public class SpringAiLLMController {
     }
 
     // 2. Real-Time Token Streaming with Flux
-    @GetMapping(value = "/ai/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<String> stream(@RequestParam(defaultValue = "Write a poem about Kubernetes") String prompt) {
         return chatClient.prompt()
                 .user(prompt)
