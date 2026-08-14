@@ -1,4 +1,4 @@
-package com.example.ai_playground.config;
+package com.example.ai_playground.langchain.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

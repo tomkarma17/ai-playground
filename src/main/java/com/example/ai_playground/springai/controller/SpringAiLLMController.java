@@ -1,14 +1,12 @@
-package com.example.ai_playground.controller;
+package com.example.ai_playground.springai.controller;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/springai")
 public class SpringAiLLMController {
     private final ChatClient chatClient;

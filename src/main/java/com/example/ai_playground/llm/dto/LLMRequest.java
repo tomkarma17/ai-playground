@@ -1,4 +1,4 @@
-package com.example.ai_playground.controller;
+package com.example.ai_playground.llm.dto;
 
 import java.util.List;
 

@@ -1,8 +1,8 @@
-package com.example.ai_playground.llm;
+package com.example.ai_playground.llm.service;
 
-import com.example.ai_playground.controller.LLMRequest;
-import com.example.ai_playground.tools.weather.WeatherRequest;
-import com.example.ai_playground.tools.weather.WeatherTool;
+import com.example.ai_playground.llm.dto.LLMRequest;
+import com.example.ai_playground.llm.tools.WeatherRequest;
+import com.example.ai_playground.llm.tools.WeatherTool;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;

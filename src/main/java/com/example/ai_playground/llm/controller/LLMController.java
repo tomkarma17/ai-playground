@@ -1,12 +1,10 @@
-package com.example.ai_playground.controller;
+package com.example.ai_playground.llm.controller;
 
-import com.example.ai_playground.llm.LLMService;
+import com.example.ai_playground.llm.service.LLMService;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyEmitter;
-
-import java.util.List;
 
 @RestController
 @CrossOrigin(origins = "*")

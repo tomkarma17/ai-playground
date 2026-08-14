@@ -1,7 +1,7 @@
-package com.example.ai_playground.llm;
+package com.example.ai_playground.llm.service;
 
-import com.example.ai_playground.controller.LLMRequest;
-import com.example.ai_playground.controller.LLMRequestMessage;
+import com.example.ai_playground.llm.dto.LLMRequest;
+import com.example.ai_playground.llm.dto.LLMRequestMessage;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

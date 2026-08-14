@@ -1,5 +1,6 @@
-package com.example.ai_playground.controller;
+package com.example.ai_playground.langchain.controller;
 
+import com.example.ai_playground.langchain.assistants.LangchainAssistant;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.model.chat.ChatModel;
@@ -7,13 +8,11 @@ import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.chat.response.StreamingChatResponseHandler;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 
 @RestController
+@CrossOrigin(origins = "*")
 @RequestMapping("/langchain")
 public class LangchainLLMController {
 
@@ -40,8 +39,10 @@ public class LangchainLLMController {
     }
 
     @GetMapping("/generate/assistant")
-    public String generateWithAssistant(@RequestParam(defaultValue = "Tell me a joke about Java") String prompt) {
-        return langchainAssistant.chat(prompt);
+    public String generateWithAssistant(
+            @RequestParam String sessionId,
+            @RequestParam(defaultValue = "Tell me a joke about Java") String prompt) {
+        return langchainAssistant.chat(sessionId, prompt);
     }
 
     @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
@@ -68,8 +69,16 @@ public class LangchainLLMController {
     }
 
     @GetMapping(value = "/stream/assistant", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<String> streamChatFluxWithAssistant(@RequestParam(defaultValue = "Write a poem about Kubernetes") String prompt) {
-        return langchainAssistant.streamChatFlux(prompt);
+    public Flux<String> streamChatFluxWithAssistant(
+            @RequestParam String sessionId,
+            @RequestParam(defaultValue = "Write a poem about Kubernetes") String prompt) {
+        return Flux.create(emitter -> {
+            langchainAssistant.streamChat(sessionId, prompt)
+                    .onPartialResponse(emitter::next)
+                    .onCompleteResponse(response -> emitter.complete())
+                    .onError(emitter::error)
+                    .start();
+        });
     }
 
 }

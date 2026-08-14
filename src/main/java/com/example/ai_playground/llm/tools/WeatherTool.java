@@ -1,4 +1,4 @@
-package com.example.ai_playground.tools.weather;
+package com.example.ai_playground.llm.tools;
 
 import org.springframework.stereotype.Component;
 
